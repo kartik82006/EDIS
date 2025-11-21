@@ -479,6 +479,30 @@ const getWatchHistory = asyncHandler(async(req, res) => {
         )
     )
 })
+const isUsernameTaken = asyncHandler(async (req, res) => {
+    const {username} = req.body
+    if (!username?.trim()) {
+        throw new ApiError(400, "username is required")
+    }
+
+    // Check if it's an email (contains @) or username
+    const isEmail = username.includes('@')
+    const query = isEmail 
+        ? { email: username.toLowerCase() }
+        : { username: username.toLowerCase() }
+
+    const existingUser = await User.findOne(query)
+
+    return res
+    .status(200)
+    .json(
+        new ApiResponse(
+            200,
+            {isTaken: !!existingUser},
+            `${isEmail ? 'Email' : 'Username'} availability fetched successfully`
+        )
+    )
+})
 
 
 export {
@@ -492,5 +516,6 @@ export {
     updateUserAvatar,
     updateUserCoverImage,
     getUserChannelProfile,
-    getWatchHistory
+    getWatchHistory,
+    isUsernameTaken
 }

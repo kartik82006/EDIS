@@ -1,17 +1,27 @@
 import { useState } from 'react';
 import { subscriptionService } from '../../services/subscriptionService';
+import { useToast } from '../../contexts/ToastContext';
 
 const SubscribeButton = ({ channelId, initialSubscribed = false }) => {
   const [isSubscribed, setIsSubscribed] = useState(initialSubscribed);
   const [loading, setLoading] = useState(false);
+  const { showToast } = useToast();
 
   const handleSubscribe = async () => {
     setLoading(true);
     try {
       await subscriptionService.toggleSubscription(channelId);
-      setIsSubscribed(!isSubscribed);
+      const newSubscribedState = !isSubscribed;
+      setIsSubscribed(newSubscribedState);
+      
+      if (newSubscribedState) {
+        showToast('Subscribed successfully! 🔔', 'success');
+      } else {
+        showToast('Unsubscribed successfully', 'success');
+      }
     } catch (error) {
       console.error('Failed to toggle subscription:', error);
+      showToast('Failed to update subscription. Please try again.');
     } finally {
       setLoading(false);
     }

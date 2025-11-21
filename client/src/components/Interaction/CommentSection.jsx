@@ -3,6 +3,7 @@ import { commentService } from '../../services/commentService';
 import { useAppSelector } from '../../store/hooks';
 import { CommentListSkeleton } from '../Loading/CommentSkeleton';
 import Spinner from '../Loading/Spinner';
+import { useToast } from '../../contexts/ToastContext';
 
 const CommentSection = ({ videoId }) => {
   const [comments, setComments] = useState([]);
@@ -10,6 +11,7 @@ const CommentSection = ({ videoId }) => {
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const { user } = useAppSelector((state) => state.auth);
+  const { showToast } = useToast();
 
   useEffect(() => {
     fetchComments();
@@ -36,8 +38,10 @@ const CommentSection = ({ videoId }) => {
       const response = await commentService.addComment(videoId, newComment);
       setComments([response.data.data, ...comments]);
       setNewComment('');
+      showToast('Comment posted successfully! 💬', 'success');
     } catch (error) {
       console.error('Failed to add comment:', error);
+      showToast('Failed to post comment. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -47,8 +51,10 @@ const CommentSection = ({ videoId }) => {
     try {
       await commentService.deleteComment(commentId);
       setComments(comments.filter((c) => c._id !== commentId));
+      showToast('Comment deleted successfully', 'success');
     } catch (error) {
       console.error('Failed to delete comment:', error);
+      showToast('Failed to delete comment. Please try again.');
     }
   };
 
@@ -64,12 +70,12 @@ const CommentSection = ({ videoId }) => {
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
             placeholder="Add a comment..."
-            className="flex-1 bg-transparent border-b border-[#3a3a3a] text-white px-2 py-2 text-sm focus:outline-none focus:border-white transition-colors"
+            className="flex-1 bg-transparent border-b border-zinc-900 text-white px-2 py-2 text-sm focus:outline-none focus:border-white transition-colors placeholder:text-zinc-600"
           />
           <button
             type="submit"
             disabled={submitting || !newComment.trim()}
-            className="px-4 py-2 bg-red-600 text-white rounded-3xl text-sm font-semibold hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+            className="px-4 py-2 bg-white text-black rounded-3xl text-sm font-semibold hover:bg-zinc-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
           >
             {submitting && <Spinner size="sm" />}
             {submitting ? 'Posting...' : 'Comment'}

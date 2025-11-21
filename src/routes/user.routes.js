@@ -10,13 +10,17 @@ import {
     updateUserCoverImage, 
     getUserChannelProfile, 
     getWatchHistory, 
-    updateAccountDetails
+    updateAccountDetails,
+    isUsernameTaken
 } from "../controllers/user.controller.js";
 import {upload} from "../middlewares/multer.middleware.js"
 import { verifyJWT } from "../middlewares/auth.middleware.js";
 
 
 const router = Router()
+
+// Public routes for validation
+router.route("/check-username").post(isUsernameTaken)
 
 router.route("/register").post(
     upload.fields([

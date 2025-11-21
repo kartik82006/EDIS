@@ -40,18 +40,18 @@ const Home = () => {
         <form onSubmit={handleSearch} className="mb-12">
           <div className="max-w-3xl mx-auto">
             <div className="relative group">
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-red-600 to-pink-600 rounded-full blur opacity-20 group-hover:opacity-40 transition duration-300" />
+              <div className="absolute -inset-0.5 bg-white/10 rounded-full blur opacity-0 group-hover:opacity-20 transition duration-300" />
               <div className="relative flex gap-3">
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search videos..."
-                  className="flex-1 bg-zinc-900 border border-zinc-800 text-white px-6 py-4 rounded-full focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-transparent transition-all placeholder:text-zinc-500"
+                  className="flex-1 bg-zinc-950 border border-zinc-900 text-white px-6 py-4 rounded-full focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition-all placeholder:text-zinc-600"
                 />
                 <button
                   type="submit"
-                  className="px-10 py-4 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-full font-semibold hover:from-red-700 hover:to-red-800 transition-all shadow-lg shadow-red-600/30 hover:shadow-red-600/50 transform hover:scale-105"
+                  className="px-10 py-4 bg-white text-black rounded-full font-semibold hover:bg-zinc-200 transition-all transform hover:scale-105"
                 >
                   Search
                 </button>

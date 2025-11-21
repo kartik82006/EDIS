@@ -39,16 +39,16 @@ const History = () => {
       <h1 className="text-3xl font-bold mb-8 text-white">Watch History</h1>
 
       {videos.length === 0 ? (
-        <div className="bg-gradient-to-br from-[#1f1f1f] via-[#181818] to-[#1f1f1f] rounded-2xl border-2 border-dashed border-[#3a3a3a] p-16 text-center">
+        <div className="bg-zinc-950 rounded-2xl border-2 border-dashed border-zinc-900 p-16 text-center">
           <div className="max-w-md mx-auto">
             <div className="text-6xl mb-6 animate-pulse">🕒</div>
             <h2 className="text-2xl font-bold text-white mb-4">No Watch History Yet</h2>
-            <p className="text-gray-400 mb-8 leading-relaxed">
+            <p className="text-zinc-500 mb-8 leading-relaxed">
               Videos you watch will appear here. Start exploring and discover amazing content!
             </p>
             <a 
               href="/"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-red-600 text-white rounded-full font-semibold hover:bg-red-700 transition-all hover:scale-105 shadow-lg shadow-red-600/30 no-underline"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full font-semibold hover:bg-zinc-200 transition-all hover:scale-105 no-underline"
             >
               <span>🎬</span>
               Explore Videos

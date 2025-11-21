@@ -1,19 +1,27 @@
 import { useState } from 'react';
 import { likeService } from '../../services/likeService';
+import { useToast } from '../../contexts/ToastContext';
 
 const LikeButton = ({ videoId, initialLikes = 0, initialLiked = false }) => {
   const [isLiked, setIsLiked] = useState(initialLiked);
   const [count, setCount] = useState(initialLikes);
   const [loading, setLoading] = useState(false);
+  const { showToast } = useToast();
 
   const handleLike = async () => {
     setLoading(true);
     try {
       await likeService.toggleVideoLike(videoId);
-      setIsLiked(!isLiked);
+      const newLikedState = !isLiked;
+      setIsLiked(newLikedState);
       setCount(isLiked ? count - 1 : count + 1);
+      
+      if (newLikedState) {
+        showToast('Added to liked videos ❤️', 'success');
+      }
     } catch (error) {
       console.error('Failed to toggle like:', error);
+      showToast('Failed to update like. Please try again.');
     } finally {
       setLoading(false);
     }

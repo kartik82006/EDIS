@@ -26,4 +26,8 @@ export const userService = {
   }),
   
   changePassword: (data) => api.post('/users/change-password', data),
+  
+  checkUsername: (username) => api.post('/users/check-username', { username }),
+  
+  checkEmail: (email) => api.post('/users/check-username', { username: email }),
 };

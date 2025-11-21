@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from './store/hooks';
 import { checkAuth } from './store/slices/authSlice';
+import { ToastProvider } from './contexts/ToastContext';
 import LoadingScreen from './components/Loading/LoadingScreen';
 import Spinner from './components/Loading/Spinner';
 import Layout from './components/Layout/Layout';
@@ -43,10 +44,11 @@ function App() {
   }
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+    <ToastProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
           
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
@@ -88,7 +90,8 @@ function App() {
             />
           </Route>
         </Routes>
-    </BrowserRouter>
+      </BrowserRouter>
+    </ToastProvider>
   );
 }
 

@@ -59,18 +59,17 @@ const Dashboard = () => {
         {/* Header with Gradient Text */}
         <div className="flex items-center justify-between mb-12 flex-wrap gap-4">
           <div>
-            <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-400 mb-3">
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-3">
               Channel Dashboard
             </h1>
-            <p className="text-gray-400 text-lg">Track your channel's growth and engagement</p>
+            <p className="text-zinc-500 text-lg">Track your channel's growth and engagement</p>
           </div>
           <Link 
             to="/"
-            className="group relative px-6 py-3 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-full font-semibold overflow-hidden no-underline flex items-center gap-2"
+            className="group relative px-6 py-3 bg-white text-black rounded-full font-semibold hover:bg-zinc-200 no-underline flex items-center gap-2 transition-all"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-red-700 to-red-800 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-            <span className="relative z-10">📹</span>
-            <span className="relative z-10">Upload New Video</span>
+            <span>📹</span>
+            <span>Upload New Video</span>
           </Link>
         </div>
 
