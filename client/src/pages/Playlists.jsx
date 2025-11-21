@@ -15,6 +15,7 @@ const Playlists = () => {
     if (user) {
       fetchPlaylists();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   const fetchPlaylists = async () => {

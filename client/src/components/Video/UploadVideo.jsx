@@ -213,9 +213,9 @@ const UploadVideo = ({ onClose, onSuccess }) => {
               </div>
             ) : (
               <div className="relative border border-zinc-900 rounded-2xl p-6 bg-zinc-950">
-                <div className="flex items-start gap-4">
-                  <div className="w-32 h-20 bg-black rounded-xl overflow-hidden flex-shrink-0 border border-zinc-800">
-                    <video src={videoPreview.url} className="w-full h-full object-cover" />
+                <div className="flex items-center gap-4">
+                  <div className="w-32 h-20 bg-black rounded-xl overflow-hidden shrink-0 border border-zinc-800">
+                    <video src={videoPreview} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-white font-semibold truncate mb-1">{videoPreview.name}</p>
@@ -290,7 +290,7 @@ const UploadVideo = ({ onClose, onSuccess }) => {
             ) : (
               <div className="relative border border-zinc-900 rounded-2xl p-4 bg-zinc-950">
                 <div className="flex items-center gap-4">
-                  <div className="w-40 h-24 bg-black rounded-xl overflow-hidden flex-shrink-0 border border-zinc-800">
+                  <div className="w-40 h-24 bg-black rounded-xl overflow-hidden shrink-0 border border-zinc-800">
                     <img src={thumbnailPreview} alt="Thumbnail preview" className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1">

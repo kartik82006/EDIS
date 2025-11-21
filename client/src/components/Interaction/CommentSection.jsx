@@ -15,6 +15,7 @@ const CommentSection = ({ videoId }) => {
 
   useEffect(() => {
     fetchComments();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [videoId]);
 
   const fetchComments = async () => {
@@ -64,7 +65,7 @@ const CommentSection = ({ videoId }) => {
 
       {user && (
         <form onSubmit={handleSubmit} className="flex gap-3 mb-8">
-          <img src={user.avatar} alt={user.username} className="w-10 h-10 rounded-full object-cover flex-shrink-0" />
+          <img src={user.avatar} alt={user.username} className="w-10 h-10 rounded-full object-cover shrink-0" />
           <input
             type="text"
             value={newComment}
@@ -92,7 +93,7 @@ const CommentSection = ({ videoId }) => {
               <img
                 src={comment.owner?.avatar}
                 alt={comment.owner?.username}
-                className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+                className="w-10 h-10 rounded-full object-cover shrink-0"
               />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">

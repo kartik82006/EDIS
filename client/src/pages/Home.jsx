@@ -1,18 +1,15 @@
 import { useState, useEffect } from 'react';
 import { videoService } from '../services/videoService';
 import VideoList from '../components/Video/VideoList';
-import UploadVideo from '../components/Video/UploadVideo';
-import { useAppSelector } from '../store/hooks';
 
 const Home = () => {
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [showUploadModal, setShowUploadModal] = useState(false);
-  const { user } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
     fetchVideos();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchVideos = async (query = '') => {
@@ -62,16 +59,6 @@ const Home = () => {
 
         <VideoList videos={videos} loading={loading} />
       </div>
-
-      {showUploadModal && (
-        <UploadVideo
-          onClose={() => setShowUploadModal(false)}
-          onSuccess={() => {
-            setShowUploadModal(false);
-            fetchVideos();
-          }}
-        />
-      )}
     </div>
   );
 };

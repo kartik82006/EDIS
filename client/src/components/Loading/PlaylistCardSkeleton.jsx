@@ -2,7 +2,7 @@ const PlaylistCardSkeleton = () => {
   return (
     <div className="animate-pulse bg-[#1f1f1f] rounded-xl overflow-hidden border border-[#3a3a3a]">
       <div className="relative pb-[56.25%] bg-gray-800">
-        <div className="absolute inset-0 bg-gradient-to-r from-gray-800 via-gray-700 to-gray-800 bg-[length:200%_100%] animate-shimmer" />
+        <div className="absolute inset-0 bg-linear-to-r from-gray-800 via-gray-700 to-gray-800 bg-size-[200%_100%] animate-shimmer" />
       </div>
       <div className="p-4">
         <div className="h-5 bg-gray-800 rounded w-3/4 mb-3" />

@@ -57,10 +57,10 @@ export const ToastProvider = ({ children }) => {
               <div className={`
                 px-6 py-4 rounded-xl shadow-2xl backdrop-blur-xl border flex items-center gap-3 min-w-[320px] max-w-[500px]
                 ${toast.type === 'error' 
-                  ? 'bg-zinc-950/95 border-white/20 shadow-white/10' 
+                  ? 'bg-[#010101]/95 border-red-500/30 shadow-red-500/10' 
                   : toast.type === 'success'
-                  ? 'bg-zinc-950/95 border-white/20 shadow-white/10'
-                  : 'bg-zinc-950/95 border-white/20 shadow-white/10'
+                  ? 'bg-[#010101]/95 border-[#F3B208]/30 shadow-[#F3B208]/10'
+                  : 'bg-[#010101]/95 border-[#C5B3ED]/30 shadow-[#C5B3ED]/10'
                 }
               `}>
                 <span className="text-2xl flex-shrink-0">

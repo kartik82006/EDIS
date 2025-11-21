@@ -217,7 +217,7 @@ const Register = () => {
 
     try {
       await dispatch(registerUser(data)).unwrap();
-      showToast('Account created successfully! Welcome to VideoTube', 'success');
+      showToast('Account created successfully! Welcome to EDIS', 'success');
       navigate('/');
     } catch (err) {
       showToast(err || 'Failed to register. Please try again.');
@@ -227,23 +227,23 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black p-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-[#010101] p-4 py-12">
       <div className="w-full max-w-4xl">
         <div className="text-center mb-8">
-          <h1 className="text-5xl font-extrabold text-white mb-3">VideoTube</h1>
+          <h1 className="text-5xl font-extrabold text-[#C5B3ED] mb-3">EDIS</h1>
           <p className="text-zinc-500 font-medium">Create your account and start sharing videos!</p>
           
           {/* Progress Steps */}
           <div className="flex items-center justify-center gap-3 mt-6">
-            <div className={`flex items-center gap-2 transition-all ${step === 1 ? 'text-white' : 'text-zinc-600'}`}>
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold transition-all ${step === 1 ? 'bg-white text-black' : 'bg-zinc-900 border border-zinc-800 text-zinc-600'}`}>
+            <div className={`flex items-center gap-2 transition-all ${step === 1 ? 'text-[#C5B3ED]' : 'text-zinc-600'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold transition-all ${step === 1 ? 'bg-[#C5B3ED] text-[#010101]' : 'bg-zinc-900 border border-[#C5B3ED]/30 text-zinc-600'}`}>
                 1
               </div>
               <span className="font-semibold text-sm">Account Info</span>
             </div>
-            <div className={`w-12 h-0.5 transition-all ${step === 2 ? 'bg-white' : 'bg-zinc-900'}`} />
-            <div className={`flex items-center gap-2 transition-all ${step === 2 ? 'text-white' : 'text-zinc-600'}`}>
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold transition-all ${step === 2 ? 'bg-white text-black' : 'bg-zinc-900 border border-zinc-800 text-zinc-600'}`}>
+            <div className={`w-12 h-0.5 transition-all ${step === 2 ? 'bg-[#C5B3ED]' : 'bg-zinc-900'}`} />
+            <div className={`flex items-center gap-2 transition-all ${step === 2 ? 'text-[#C5B3ED]' : 'text-zinc-600'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold transition-all ${step === 2 ? 'bg-[#C5B3ED] text-[#010101]' : 'bg-zinc-900 border border-[#C5B3ED]/30 text-zinc-600'}`}>
                 2
               </div>
               <span className="font-semibold text-sm">Profile Images</span>
@@ -251,7 +251,7 @@ const Register = () => {
           </div>
         </div>
 
-        <div className="bg-zinc-950 border border-zinc-900 rounded-2xl p-8 shadow-2xl">
+        <div className="bg-[#010101] border border-[#C5B3ED]/30 rounded-2xl p-8 shadow-2xl">
           {step === 1 ? (
             <>
               <h2 className="text-2xl font-bold text-white mb-6">Account Details</h2>
@@ -266,7 +266,7 @@ const Register = () => {
                     onChange={handleChange}
                     required
                     placeholder="Enter your full name"
-                    className="w-full bg-black border border-zinc-800 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition-all font-medium placeholder:text-zinc-700 hover:border-zinc-700"
+                    className="w-full bg-[#010101] border border-[#C5B3ED]/30 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C5B3ED] focus:border-transparent transition-all font-medium placeholder:text-zinc-700 hover:border-[#C5B3ED]/50"
                   />
                 </div>
 
@@ -280,22 +280,22 @@ const Register = () => {
                       onChange={handleChange}
                       required
                       placeholder="your.email@example.com"
-                      className={`w-full bg-black text-white px-4 py-3 pr-12 rounded-xl focus:outline-none transition-all font-medium placeholder:text-zinc-700 ${
+                      className={`w-full bg-[#010101] text-white px-4 py-3 pr-12 rounded-xl focus:outline-none transition-all font-medium placeholder:text-zinc-700 ${
                         emailStatus.checking
                           ? 'border-2 border-zinc-600'
                           : emailStatus.available === true
-                          ? 'border-2 border-green-500 focus:ring-2 focus:ring-green-500'
+                          ? 'border-2 border-[#F3B208] focus:ring-2 focus:ring-[#F3B208]'
                           : emailStatus.available === false
                           ? 'border-2 border-red-500 focus:ring-2 focus:ring-red-500'
-                          : 'border border-zinc-800 hover:border-zinc-700 focus:ring-2 focus:ring-white'
+                          : 'border border-[#C5B3ED]/30 hover:border-[#C5B3ED]/50 focus:ring-2 focus:ring-[#C5B3ED]'
                       }`}
                     />
                     <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
                       {emailStatus.checking && (
-                        <div className="w-5 h-5 border-2 border-zinc-600 border-t-white rounded-full animate-spin" />
+                        <div className="w-5 h-5 border-2 border-zinc-600 border-t-[#C5B3ED] rounded-full animate-spin" />
                       )}
                       {!emailStatus.checking && emailStatus.available === true && (
-                        <span className="text-green-500 text-xl">✓</span>
+                        <span className="text-[#F3B208] text-xl">✓</span>
                       )}
                       {!emailStatus.checking && emailStatus.available === false && (
                         <span className="text-red-500 text-xl">×</span>
@@ -304,7 +304,7 @@ const Register = () => {
                   </div>
                   {emailStatus.message && (
                     <p className={`text-xs mt-1.5 font-medium ${
-                      emailStatus.available === true ? 'text-green-500' : 
+                      emailStatus.available === true ? 'text-[#F3B208]' : 
                       emailStatus.available === false ? 'text-red-500' : 'text-zinc-500'
                     }`}>
                       {emailStatus.message}
@@ -322,22 +322,22 @@ const Register = () => {
                       onChange={handleChange}
                       required
                       placeholder="Choose a unique username"
-                      className={`w-full bg-black text-white px-4 py-3 pr-12 rounded-xl focus:outline-none transition-all font-medium placeholder:text-zinc-700 ${
+                      className={`w-full bg-[#010101] text-white px-4 py-3 pr-12 rounded-xl focus:outline-none transition-all font-medium placeholder:text-zinc-700 ${
                         usernameStatus.checking
                           ? 'border-2 border-zinc-600'
                           : usernameStatus.available === true
-                          ? 'border-2 border-green-500 focus:ring-2 focus:ring-green-500'
+                          ? 'border-2 border-[#F3B208] focus:ring-2 focus:ring-[#F3B208]'
                           : usernameStatus.available === false
                           ? 'border-2 border-red-500 focus:ring-2 focus:ring-red-500'
-                          : 'border border-zinc-800 hover:border-zinc-700 focus:ring-2 focus:ring-white'
+                          : 'border border-[#C5B3ED]/30 hover:border-[#C5B3ED]/50 focus:ring-2 focus:ring-[#C5B3ED]'
                       }`}
                     />
                     <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
                       {usernameStatus.checking && (
-                        <div className="w-5 h-5 border-2 border-zinc-600 border-t-white rounded-full animate-spin" />
+                        <div className="w-5 h-5 border-2 border-zinc-600 border-t-[#C5B3ED] rounded-full animate-spin" />
                       )}
                       {!usernameStatus.checking && usernameStatus.available === true && (
-                        <span className="text-green-500 text-xl">✓</span>
+                        <span className="text-[#F3B208] text-xl">✓</span>
                       )}
                       {!usernameStatus.checking && usernameStatus.available === false && (
                         <span className="text-red-500 text-xl">×</span>
@@ -346,7 +346,7 @@ const Register = () => {
                   </div>
                   {usernameStatus.message && (
                     <p className={`text-xs mt-1.5 font-medium ${
-                      usernameStatus.available === true ? 'text-green-500' : 
+                      usernameStatus.available === true ? 'text-[#F3B208]' : 
                       usernameStatus.available === false ? 'text-red-500' : 'text-zinc-500'
                     }`}>
                       {usernameStatus.message}
@@ -363,14 +363,14 @@ const Register = () => {
                     onChange={handleChange}
                     required
                     placeholder="Create a strong password"
-                    className="w-full bg-black border border-zinc-800 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition-all font-medium placeholder:text-zinc-700 hover:border-zinc-700"
+                    className="w-full bg-[#010101] border border-[#C5B3ED]/30 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C5B3ED] focus:border-transparent transition-all font-medium placeholder:text-zinc-700 hover:border-[#C5B3ED]/50"
                   />
                 </div>
 
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="w-full bg-white text-black py-3.5 rounded-xl font-bold hover:bg-zinc-200 transition-all mt-6"
+                  className="w-full bg-[#C5B3ED] text-[#010101] py-3.5 rounded-xl font-bold hover:bg-[#F3B208] transition-all mt-6"
                 >
                   Next: Upload Images →
                 </button>
@@ -378,7 +378,7 @@ const Register = () => {
 
               <p className="text-center text-zinc-500 mt-6 text-sm font-medium">
                 Already have an account?{' '}
-                <Link to="/login" className="text-white hover:text-zinc-300 font-bold transition-colors underline underline-offset-4">
+                <Link to="/login" className="text-[#C5B3ED] hover:text-[#F3B208] font-bold transition-colors underline underline-offset-4">
                   Login
                 </Link>
               </p>
@@ -390,7 +390,7 @@ const Register = () => {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="text-zinc-500 hover:text-white text-sm font-semibold transition-colors"
+                  className="text-zinc-500 hover:text-[#C5B3ED] text-sm font-semibold transition-colors"
                 >
                   ← Back
                 </button>
@@ -404,8 +404,8 @@ const Register = () => {
                     <div
                       className={`relative border-2 border-dashed rounded-2xl p-8 text-center transition-all cursor-pointer overflow-hidden ${
                         avatarDragActive
-                          ? 'border-white bg-white/5 shadow-lg shadow-white/10' 
-                          : 'border-zinc-800 hover:border-zinc-700 bg-black hover:bg-zinc-950'
+                          ? 'border-[#C5B3ED] bg-[#C5B3ED]/5 shadow-lg shadow-[#C5B3ED]/10' 
+                          : 'border-[#C5B3ED]/30 hover:border-[#C5B3ED]/50 bg-[#010101] hover:bg-[#C5B3ED]/5'
                       }`}
                       onDragEnter={(e) => handleDrag(e, 'avatar')}
                       onDragLeave={(e) => handleDrag(e, 'avatar')}
@@ -433,9 +433,9 @@ const Register = () => {
                       />
                     </div>
                   ) : (
-                    <div className="relative border border-zinc-900 rounded-2xl p-4 bg-zinc-950">
+                    <div className="relative border border-[#C5B3ED]/30 rounded-2xl p-4 bg-[#010101]">
                       <div className="flex items-center gap-4">
-                        <div className="w-24 h-24 bg-black rounded-full overflow-hidden shrink-0 border-2 border-white">
+                        <div className="w-24 h-24 bg-[#010101] rounded-full overflow-hidden shrink-0 border-2 border-[#C5B3ED]">
                           <img src={avatarPreview} alt="Avatar preview" className="w-full h-full object-cover" />
                         </div>
                         <div className="flex-1">
@@ -466,8 +466,8 @@ const Register = () => {
                     <div
                       className={`relative border-2 border-dashed rounded-2xl p-8 text-center transition-all cursor-pointer overflow-hidden ${
                         coverDragActive
-                          ? 'border-white bg-white/5 shadow-lg shadow-white/10' 
-                          : 'border-zinc-800 hover:border-zinc-700 bg-black hover:bg-zinc-950'
+                          ? 'border-[#C5B3ED] bg-[#C5B3ED]/5 shadow-lg shadow-[#C5B3ED]/10' 
+                          : 'border-[#C5B3ED]/30 hover:border-[#C5B3ED]/50 bg-[#010101] hover:bg-[#C5B3ED]/5'
                       }`}
                       onDragEnter={(e) => handleDrag(e, 'cover')}
                       onDragLeave={(e) => handleDrag(e, 'cover')}
@@ -494,9 +494,9 @@ const Register = () => {
                       />
                     </div>
                   ) : (
-                    <div className="relative border border-zinc-900 rounded-2xl p-4 bg-zinc-950">
+                    <div className="relative border border-[#C5B3ED]/30 rounded-2xl p-4 bg-[#010101]">
                       <div className="flex items-center gap-4">
-                        <div className="w-48 h-28 bg-black rounded-xl overflow-hidden shrink-0 border border-zinc-800">
+                        <div className="w-48 h-28 bg-[#010101] rounded-xl overflow-hidden shrink-0 border border-[#C5B3ED]/30">
                           <img src={coverPreview} alt="Cover preview" className="w-full h-full object-cover" />
                         </div>
                         <div className="flex-1">
@@ -509,7 +509,7 @@ const Register = () => {
                             setCoverPreview(null);
                             setFormData({ ...formData, coverImage: null });
                           }}
-                          className="text-zinc-500 hover:text-white transition-colors"
+                          className="text-zinc-500 hover:text-[#C5B3ED] transition-colors"
                         >
                           <span className="text-2xl">×</span>
                         </button>
@@ -521,7 +521,7 @@ const Register = () => {
                 <button
                   type="submit"
                   disabled={loading || !formData.avatar}
-                  className="w-full bg-white text-black py-3.5 rounded-xl font-bold hover:bg-zinc-200 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-6"
+                  className="w-full bg-[#C5B3ED] text-[#010101] py-3.5 rounded-xl font-bold hover:bg-[#F3B208] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-6"
                 >
                   {loading && <Spinner size="sm" />}
                   {loading ? 'Creating Account...' : 'Complete Sign Up'}

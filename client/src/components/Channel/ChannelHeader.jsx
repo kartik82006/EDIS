@@ -21,7 +21,7 @@ const ChannelHeader = ({ channel }) => {
       )}
 
       <div className="flex items-start gap-6 px-5 flex-col md:flex-row md:items-center">
-        <div className="flex-shrink-0">
+        <div className="shrink-0">
           <img
             src={channel.avatar}
             alt={channel.username}

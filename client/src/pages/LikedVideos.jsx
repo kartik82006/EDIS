@@ -9,6 +9,7 @@ const LikedVideos = () => {
 
   useEffect(() => {
     fetchLikedVideos();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchLikedVideos = async () => {

@@ -38,7 +38,7 @@ const CreatePlaylist = ({ onClose, onSuccess }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/90 flex items-center justify-center z-[1000] p-4" onClick={onClose}>
+    <div className="fixed inset-0 bg-black/90 flex items-center justify-center z-1000 p-4" onClick={onClose}>
       <div className="bg-zinc-950 rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto border border-zinc-900" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between p-6 border-b border-zinc-900">
           <h2 className="text-2xl font-bold text-white">Create New Playlist</h2>

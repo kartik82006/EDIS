@@ -15,6 +15,7 @@ const Watch = () => {
 
   useEffect(() => {
     fetchVideo();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [videoId]);
 
   const fetchVideo = async () => {

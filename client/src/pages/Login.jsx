@@ -38,14 +38,14 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#010101] p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-5xl font-extrabold text-white mb-3">VideoTube</h1>
+          <h1 className="text-5xl font-extrabold text-[#C5B3ED] mb-3">EDIS</h1>
           <p className="text-zinc-500 font-medium">Welcome back! Please login to your account.</p>
         </div>
 
-        <div className="bg-zinc-950 border border-zinc-900 rounded-2xl p-8 shadow-2xl">
+        <div className="bg-[#010101] border border-[#C5B3ED]/30 rounded-2xl p-8 shadow-2xl">
           <h2 className="text-2xl font-bold text-white mb-6">Login</h2>
 
           <form onSubmit={handleSubmit}>
@@ -58,7 +58,7 @@ const Login = () => {
                 onChange={handleChange}
                 required
                 placeholder="Enter your username"
-                className="w-full bg-black border border-zinc-800 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition-all font-medium placeholder:text-zinc-700 hover:border-zinc-700"
+                className="w-full bg-[#010101] border border-[#C5B3ED]/30 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C5B3ED] focus:border-transparent transition-all font-medium placeholder:text-zinc-700 hover:border-[#C5B3ED]/50"
               />
             </div>
 
@@ -71,14 +71,14 @@ const Login = () => {
                 onChange={handleChange}
                 required
                 placeholder="Enter your password"
-                className="w-full bg-black border border-zinc-800 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition-all font-medium placeholder:text-zinc-700 hover:border-zinc-700"
+                className="w-full bg-[#010101] border border-[#C5B3ED]/30 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C5B3ED] focus:border-transparent transition-all font-medium placeholder:text-zinc-700 hover:border-[#C5B3ED]/50"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-white text-black py-3.5 rounded-xl font-bold hover:bg-zinc-200 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full bg-[#C5B3ED] text-[#010101] py-3.5 rounded-xl font-bold hover:bg-[#F3B208] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {loading && <Spinner size="sm" />}
               {loading ? 'Logging in...' : 'Login'}
@@ -87,7 +87,7 @@ const Login = () => {
 
           <p className="text-center text-zinc-500 mt-6 text-sm font-medium">
             Don't have an account?{' '}
-            <Link to="/register" className="text-white hover:text-zinc-300 font-bold transition-colors underline underline-offset-4">
+            <Link to="/register" className="text-[#C5B3ED] hover:text-[#F3B208] font-bold transition-colors underline underline-offset-4">
               Sign up
             </Link>
           </p>

@@ -17,6 +17,7 @@ const Channel = () => {
 
   useEffect(() => {
     fetchChannel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [username]);
 
   const fetchChannel = async () => {
@@ -50,8 +51,6 @@ const Channel = () => {
   if (!channel) {
     return <div className="text-center py-16 px-5 text-gray-400 text-lg">Channel not found</div>;
   }
-
-  const isOwnChannel = user?._id === channel._id;
 
   return (
     <div className="max-w-[1800px] mx-auto animate-fadeIn">

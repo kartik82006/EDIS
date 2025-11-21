@@ -3,7 +3,6 @@ import { useParams } from 'react-router-dom';
 import { playlistService } from '../services/playlistService';
 import VideoList from '../components/Video/VideoList';
 import { VideoListSkeleton } from '../components/Loading/VideoCardSkeleton';
-import Spinner from '../components/Loading/Spinner';
 
 const PlaylistView = () => {
   const { playlistId } = useParams();
@@ -12,6 +11,7 @@ const PlaylistView = () => {
 
   useEffect(() => {
     fetchPlaylist();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playlistId]);
 
   const fetchPlaylist = async () => {

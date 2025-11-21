@@ -9,7 +9,7 @@ const GridPattern = ({ className = '' }) => {
           backgroundSize: '40px 40px'
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-[#0f0f0f] via-transparent to-transparent" />
     </div>
   );
 };

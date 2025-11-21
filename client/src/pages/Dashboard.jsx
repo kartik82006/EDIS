@@ -5,11 +5,6 @@ import Spinner from '../components/Loading/Spinner';
 import GridPattern from '../components/UI/GridPattern';
 import GlowCard from '../components/UI/GlowCard';
 import FloatingParticles from '../components/UI/FloatingParticles';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/UI/Card';
-import { Badge } from '../components/UI/Badge';
-import { Button } from '../components/UI/Button';
-import { GradientText, GlassCard } from '../components/UI/Layout';
-import { Separator } from '../components/UI/Separator';
 
 const Dashboard = () => {
   const [stats, setStats] = useState(null);
@@ -17,6 +12,7 @@ const Dashboard = () => {
 
   useEffect(() => {
     fetchStats();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchStats = async () => {

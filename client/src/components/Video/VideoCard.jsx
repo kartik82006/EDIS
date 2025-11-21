@@ -67,7 +67,7 @@ const VideoCard = ({ video }) => {
               <img
                 src={video.owner?.avatar}
                 alt={video.owner?.username}
-                className="w-10 h-10 rounded-full object-cover flex-shrink-0 ring-2 ring-zinc-900 group-hover:ring-white transition-all"
+                className="w-10 h-10 rounded-full object-cover shrink-0 ring-2 ring-zinc-900 group-hover:ring-white transition-all"
               />
 
               <div className="flex-1 min-w-0">

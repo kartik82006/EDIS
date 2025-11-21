@@ -5,11 +5,11 @@ const Sidebar = () => {
   const { user } = useAppSelector((state) => state.auth);
 
   return (
-    <aside className="w-64 bg-black/50 backdrop-blur-xl border-r border-zinc-900 sticky top-16 h-[calc(100vh-64px)] overflow-y-auto hidden md:block">
+    <aside className="w-64 bg-[#010101]/50 backdrop-blur-xl border-r border-[#C5B3ED]/20 sticky top-16 h-[calc(100vh-64px)] overflow-y-auto hidden md:block">
       <nav className="py-6 px-3">
         <Link
           to="/"
-          className="group flex items-center gap-4 px-4 py-3 text-zinc-400 hover:bg-zinc-950 hover:text-white transition-all rounded-xl no-underline mb-1"
+          className="group flex items-center gap-4 px-4 py-3 text-zinc-400 hover:bg-[#C5B3ED]/10 hover:text-[#C5B3ED] transition-all rounded-xl no-underline mb-1"
         >
           <span className="text-2xl group-hover:scale-110 transition-transform">🏠</span>
           <span className="font-semibold">Home</span>
@@ -17,11 +17,11 @@ const Sidebar = () => {
 
         {user && (
           <>
-            <div className="h-px bg-zinc-900 my-4 mx-4" />
+            <div className="h-px bg-[#C5B3ED]/20 my-4 mx-4" />
             
             <Link
               to={`/channel/${user.username}`}
-              className="group flex items-center gap-4 px-4 py-3 text-zinc-400 hover:bg-zinc-950 hover:text-white transition-all rounded-xl no-underline mb-1"
+              className="group flex items-center gap-4 px-4 py-3 text-zinc-400 hover:bg-[#C5B3ED]/10 hover:text-[#C5B3ED] transition-all rounded-xl no-underline mb-1"
             >
               <span className="text-2xl group-hover:scale-110 transition-transform">📺</span>
               <span className="font-semibold">Your Channel</span>
@@ -29,7 +29,7 @@ const Sidebar = () => {
 
             <Link
               to="/playlists"
-              className="group flex items-center gap-4 px-4 py-3 text-zinc-400 hover:bg-zinc-950 hover:text-white transition-all rounded-xl no-underline mb-1"
+              className="group flex items-center gap-4 px-4 py-3 text-zinc-400 hover:bg-[#C5B3ED]/10 hover:text-[#C5B3ED] transition-all rounded-xl no-underline mb-1"
             >
               <span className="text-2xl group-hover:scale-110 transition-transform">📋</span>
               <span className="font-semibold">Playlists</span>
@@ -37,7 +37,7 @@ const Sidebar = () => {
 
             <Link
               to="/history"
-              className="group flex items-center gap-4 px-4 py-3 text-zinc-400 hover:bg-zinc-950 hover:text-white transition-all rounded-xl no-underline mb-1"
+              className="group flex items-center gap-4 px-4 py-3 text-zinc-400 hover:bg-[#C5B3ED]/10 hover:text-[#C5B3ED] transition-all rounded-xl no-underline mb-1"
             >
               <span className="text-2xl group-hover:scale-110 transition-transform">🕒</span>
               <span className="font-semibold">History</span>
@@ -45,17 +45,17 @@ const Sidebar = () => {
 
             <Link
               to="/liked-videos"
-              className="group flex items-center gap-4 px-4 py-3 text-zinc-400 hover:bg-zinc-950 hover:text-white transition-all rounded-xl no-underline mb-1"
+              className="group flex items-center gap-4 px-4 py-3 text-zinc-400 hover:bg-[#C5B3ED]/10 hover:text-[#C5B3ED] transition-all rounded-xl no-underline mb-1"
             >
               <span className="text-2xl group-hover:scale-110 transition-transform">👍</span>
               <span className="font-semibold">Liked Videos</span>
             </Link>
 
-            <div className="h-px bg-zinc-900 my-4 mx-4" />
+            <div className="h-px bg-[#C5B3ED]/20 my-4 mx-4" />
 
             <Link
               to="/dashboard"
-              className="group flex items-center gap-4 px-4 py-3 text-zinc-400 hover:bg-white/5 hover:text-white transition-all rounded-xl no-underline border border-transparent hover:border-white/10"
+              className="group flex items-center gap-4 px-4 py-3 text-zinc-400 hover:bg-[#F3B208]/10 hover:text-[#F3B208] transition-all rounded-xl no-underline border border-transparent hover:border-[#F3B208]/30"
             >
               <span className="text-2xl group-hover:scale-110 transition-transform">📊</span>
               <span className="font-semibold">Dashboard</span>
