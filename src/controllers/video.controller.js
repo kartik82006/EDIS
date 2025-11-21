@@ -10,7 +10,17 @@ import {uploadOnCloudinary} from "../utils/cloudinary.js"
 const getAllVideos = asyncHandler(async (req, res) => {
     const { page = 1, limit = 10, query, sortBy, sortType, userId } = req.query
     //TODO: get all videos based on query, sort, pagination
-})
+
+    VideosList = await Video.find({
+        owner: userId || { $exists: true },
+        ...(query ? { title: { $regex: query, $options: "i" } } : {})
+    })
+    .sort({ [sortBy || "createdAt"]: sortType === "asc" ? 1 : -1 })
+    .skip((page - 1) * limit)
+    .limit(parseInt(limit))
+    }) 
+
+
 
 const publishAVideo = asyncHandler(async (req, res) => {
     const { title, description} = req.body
